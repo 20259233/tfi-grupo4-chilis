@@ -1,0 +1,74 @@
+{
+  "dataframe_split": {
+    "columns": [
+      "lag_1sem",
+      "lag_2sem",
+      "lag_3sem",
+      "lag_4sem",
+      "prom_4sem",
+      "prom_semana_anterior",
+      "feriado_oficial",
+      "festivo_comercial",
+      "nochebuena_nochevieja",
+      "vispera_feriado",
+      "feriados_en_lags",
+      "tienda",
+      "canal",
+      "proteina",
+      "dia_semana"
+    ],
+    "data": [
+      [
+        223.0,
+        NaN,
+        NaN,
+        NaN,
+        223.0,
+        318.6,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        "T23",
+        "SALON",
+        "STRIPS (UND)",
+        "3_Mie"
+      ],
+      [
+        52.0,
+        NaN,
+        NaN,
+        NaN,
+        52.0,
+        68.2,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        "T07",
+        "SALON",
+        "BURGER (UND)",
+        "3_Mie"
+      ],
+      [
+        128.0,
+        NaN,
+        NaN,
+        NaN,
+        128.0,
+        243.4,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        "T08",
+        "SALON",
+        "STRIPS (UND)",
+        "3_Mie"
+      ]
+    ]
+  }
+}

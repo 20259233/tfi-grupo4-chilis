@@ -1,0 +1,289 @@
+{
+  "titulo": "Planificador de pre-ensamble de proteínas · Chili's",
+  "descripcion": "Demanda estimada de una proteína por tienda, canal y día, y cantidad recomendada de pre-ensamble según la regla de negocio (colchón P50).",
+  "modalidad": "regresion",
+  "campos": [
+    {
+      "columna": "lag_1sem",
+      "etiqueta": "Venta del mismo día hace 1 semana",
+      "tipo": "numero",
+      "control": "numero",
+      "valor": 1.0
+    },
+    {
+      "columna": "lag_2sem",
+      "etiqueta": "Hace 2 semanas",
+      "tipo": "numero",
+      "control": "numero",
+      "valor": 1.0
+    },
+    {
+      "columna": "lag_3sem",
+      "etiqueta": "Hace 3 semanas",
+      "tipo": "numero",
+      "control": "numero",
+      "valor": 1.0
+    },
+    {
+      "columna": "lag_4sem",
+      "etiqueta": "Hace 4 semanas",
+      "tipo": "numero",
+      "control": "numero",
+      "valor": 1.0
+    },
+    {
+      "columna": "prom_4sem",
+      "etiqueta": "Promedio de las 4 semanas",
+      "tipo": "numero",
+      "control": "numero",
+      "valor": 1.75
+    },
+    {
+      "columna": "prom_semana_anterior",
+      "etiqueta": "Promedio diario de la semana anterior",
+      "tipo": "numero",
+      "control": "numero",
+      "valor": 2.0
+    },
+    {
+      "columna": "feriado_oficial",
+      "etiqueta": "¿Feriado oficial?",
+      "tipo": "numero",
+      "control": "casilla",
+      "valor": 0
+    },
+    {
+      "columna": "festivo_comercial",
+      "etiqueta": "¿Festivo comercial?",
+      "tipo": "numero",
+      "control": "casilla",
+      "valor": 0
+    },
+    {
+      "columna": "nochebuena_nochevieja",
+      "etiqueta": "¿Nochebuena o Nochevieja?",
+      "tipo": "numero",
+      "control": "casilla",
+      "valor": 0
+    },
+    {
+      "columna": "vispera_feriado",
+      "etiqueta": "¿Víspera de feriado?",
+      "tipo": "numero",
+      "control": "casilla",
+      "valor": 0
+    },
+    {
+      "columna": "feriados_en_lags",
+      "etiqueta": "Feriados entre las 4 semanas de referencia",
+      "tipo": "numero",
+      "control": "slider",
+      "min": 0.0,
+      "max": 3.0,
+      "paso": 1,
+      "valor": 0.0
+    },
+    {
+      "columna": "tienda",
+      "etiqueta": "Tienda",
+      "tipo": "categoria",
+      "control": "lista",
+      "opciones": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07",
+        "T08",
+        "T09",
+        "T10",
+        "T11",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T25",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30",
+        "T31",
+        "T32",
+        "T33"
+      ],
+      "valor": "T09"
+    },
+    {
+      "columna": "canal",
+      "etiqueta": "Canal de venta",
+      "tipo": "categoria",
+      "control": "lista",
+      "opciones": [
+        "DELIVERY",
+        "PICK UP",
+        "SALON",
+        "TO GO"
+      ],
+      "valor": "SALON"
+    },
+    {
+      "columna": "proteina",
+      "etiqueta": "Proteína",
+      "tipo": "categoria",
+      "control": "lista",
+      "opciones": [
+        "BONELESS (UND)",
+        "BURGER (UND)",
+        "BURGER BITES (UND)",
+        "CHICKEN 5 OZ (PORCION)",
+        "RIBS (COMPLETA)",
+        "STRIPS (UND)",
+        "WINGS (UND)"
+      ],
+      "valor": "STRIPS (UND)"
+    },
+    {
+      "columna": "dia_semana",
+      "etiqueta": "Día de la semana",
+      "tipo": "categoria",
+      "control": "lista",
+      "opciones": [
+        "1_Lun",
+        "2_Mar",
+        "3_Mie",
+        "4_Jue",
+        "5_Vie",
+        "6_Sab",
+        "7_Dom"
+      ],
+      "valor": "7_Dom"
+    }
+  ],
+  "regresion": {
+    "unidad": "porciones",
+    "decimales": 2,
+    "residuo_inferior": -10.3142,
+    "residuo_superior": 7.4681,
+    "nivel_intervalo": "intervalo del 80 % según el error en prueba"
+  },
+  "nombre_modelo": "grupo4-preensamble-chilis",
+  "regla_negocio": {
+    "descripcion": "Recomendado = estimado × factor de la proteína (P50), redondeado hacia arriba (medias porciones en CHICKEN 5 OZ)",
+    "percentil": "P50",
+    "factor_por_proteina": {
+      "BONELESS (UND)": 1.001150546529264,
+      "BURGER (UND)": 0.9983327482177142,
+      "BURGER BITES (UND)": 0.9985094603821437,
+      "CHICKEN 5 OZ (PORCION)": 0.9910736367808584,
+      "RIBS (COMPLETA)": 0.9032114527841485,
+      "STRIPS (UND)": 1.0148985693096177,
+      "WINGS (UND)": 0.9899641227376881
+    },
+    "costo_porcion": {
+      "STRIPS (UND)": 0.97,
+      "WINGS (UND)": 0.62,
+      "BONELESS (UND)": 0.65,
+      "CHICKEN 5 OZ (PORCION)": 2.68,
+      "BURGER BITES (UND)": 1.44,
+      "BURGER (UND)": 5.44,
+      "RIBS (COMPLETA)": 22.0
+    },
+    "residuo_inferior": -10.3142,
+    "residuo_superior": 7.4681,
+    "intervalo_relativo_por_proteina": {
+      "BONELESS (UND)": [
+        0.519,
+        1.466
+      ],
+      "BURGER (UND)": [
+        0.502,
+        1.297
+      ],
+      "BURGER BITES (UND)": [
+        0.576,
+        1.361
+      ],
+      "CHICKEN 5 OZ (PORCION)": [
+        0.629,
+        1.255
+      ],
+      "RIBS (COMPLETA)": [
+        0.0,
+        1.678
+      ],
+      "STRIPS (UND)": [
+        0.73,
+        1.207
+      ],
+      "WINGS (UND)": [
+        0.571,
+        1.395
+      ]
+    }
+  },
+  "ejemplos": [
+    [
+      36.0,
+      30.0,
+      26.0,
+      42.0,
+      33.5,
+      54.85714285714285,
+      false,
+      false,
+      false,
+      false,
+      0.0,
+      "T15",
+      "SALON",
+      "BURGER BITES (UND)",
+      "2_Mar"
+    ],
+    [
+      59.5,
+      44.0,
+      40.5,
+      42.0,
+      46.5,
+      40.07142857142857,
+      true,
+      false,
+      false,
+      false,
+      0.0,
+      "T17",
+      "SALON",
+      "CHICKEN 5 OZ (PORCION)",
+      "4_Jue"
+    ],
+    [
+      10.5,
+      8.0,
+      8.0,
+      10.0,
+      9.125,
+      12.642857142857142,
+      false,
+      false,
+      false,
+      false,
+      0.0,
+      "T01",
+      "SALON",
+      "RIBS (COMPLETA)",
+      "5_Vie"
+    ]
+  ]
+}

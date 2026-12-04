@@ -1,0 +1,45 @@
+artifact_path: /content/mlruns/1/models/m-4f5bc092bce1486daa7f93e57548d520/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.13.18
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.6.1
+    skops_trusted_types: null
+is_signature_from_type_hint: false
+mlflow_version: 3.18.0
+model_id: m-4f5bc092bce1486daa7f93e57548d520
+model_size_bytes: 2166128
+model_uuid: m-4f5bc092bce1486daa7f93e57548d520
+prompts: null
+run_id: eb5c5bb0a9384fa49cfccf960b386ea3
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "double", "name": "lag_1sem", "required": false}, {"type": "double",
+    "name": "lag_2sem", "required": false}, {"type": "double", "name": "lag_3sem",
+    "required": false}, {"type": "double", "name": "lag_4sem", "required": false},
+    {"type": "double", "name": "prom_4sem", "required": true}, {"type": "double",
+    "name": "prom_semana_anterior", "required": false}, {"type": "double", "name":
+    "feriado_oficial", "required": true}, {"type": "double", "name": "festivo_comercial",
+    "required": true}, {"type": "double", "name": "nochebuena_nochevieja", "required":
+    true}, {"type": "double", "name": "vispera_feriado", "required": true}, {"type":
+    "double", "name": "feriados_en_lags", "required": true}, {"type": "string", "name":
+    "tienda", "required": true}, {"type": "string", "name": "canal", "required": true},
+    {"type": "string", "name": "proteina", "required": true}, {"type": "string", "name":
+    "dia_semana", "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float64", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-12-04 00:46:32.657309'
